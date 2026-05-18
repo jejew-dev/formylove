@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<!-- saved from url=(0080)https://cdpn.io/024-Jessica-Maharani/fullpage/VYmmgyK?nocache=true&view=fullpage -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png">
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico">
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111">
+
+
+
+    <script src="./authorizeDataCapture-9468868d9dec0b577823.js.download"></script>
+
+    <script src="./stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js.download"></script>
+
+
+  <title>Selamat Ulang Tahun, Mas</title>
+
+    <link rel="canonical" href="https://codepen.io/024-Jessica-Maharani/pen/VYmmgyK">
+  
+  
+  
+  
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(180deg,#090914,#140b25,#2b1048);
+  overflow:hidden;
+  color:white;
+}
+
+.page{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  position:absolute;
+  transition:1s;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.1);
+}
+
+.glass{
+  width:100%;
+  max-width:700px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(15px);
+  padding:40px;
+  border-radius:35px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,255,255,0.08);
+}
+
+h1{
+  font-size:55px;
+  margin-bottom:20px;
+}
+
+h2{
+  font-size:40px;
+  margin-bottom:25px;
+}
+
+p{
+  line-height:1.9;
+  color:#ffffff;
+  font-weight:400;
+  text-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+button{
+  margin-top:35px;
+  padding:15px 35px;
+  border:none;
+  border-radius:50px;
+  background:#ff6fb1;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+}
+
+img{
+  width:100%;
+  max-width:300px;
+  border-radius:25px;
+  margin:25px 0;
+}
+
+ul{
+  text-align:left;
+  line-height:2;
+  margin:20px 0;
+}
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.box{
+  background:rgba(255,255,255,0.08);
+  width:110px;
+  padding:25px 15px;
+  border-radius:25px;
+}
+
+.box h3{
+  font-size:35px;
+  color:#ff9ccd;
+}
+
+#loading-screen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#090914;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeOut 3s forwards;
+}
+
+@keyframes fadeOut{
+
+  0%{
+    opacity:1;
+  }
+
+  80%{
+    opacity:1;
+  }
+
+  100%{
+    opacity:0;
+    visibility:hidden;
+  }
+
+}
+
+.rain{
+  position:fixed;
+  top:-50px;
+  animation:rain linear forwards;
+  pointer-events:none;
+  z-index:999;
+}
+
+@keyframes rain{
+
+  0%{
+    transform:translateY(-50px);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+
+}
+
+@media(max-width:768px){
+
+  h1{
+    font-size:38px;
+  }
+
+  h2{
+    font-size:28px;
+  }
+
+  .glass{
+    padding:30px 20px;
+  }
+
+  .box{
+    width:80px;
+    padding:20px 10px;
+  }
+
+  .box h3{
+    font-size:28px;
+  }
+
+}
+
+h1,
+h2,
+h3,
+span,
+li{
+  color:white;
+  text-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.glass{
+  background:rgba(0,0,0,0.28);
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+body{
+  background:
+  linear-gradient(
+  180deg,
+  #090914,
+  #140b25,
+  #2b1048
+  );
+
+  background-attachment:fixed;
+}
+
+.meet-date{
+  margin-top:15px;
+  color:#ffb6d9;
+  font-size:17px;
+  text-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+body{
+  cursor:url('https://cur.cursors-4u.net/hearts/hea-1/hea42.cur'), auto;
+}
+
+.restart-btn{
+  margin-top:35px;
+  display:inline-block;
+  padding:15px 30px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:50px;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  backdrop-filter:blur(10px);
+}
+
+.restart-btn:hover{
+  transform:scale(1.05);
+  background:#ff6fb1;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <audio id="bg-music" autoplay="" loop="">
+  <source src="https://files.catbox.moe/kr3xee.mp3" type="audio/mp3">
+</audio>
+
+<div id="loading-screen" style="display: none;">
+  <h1>For My Favorite Person 🤍</h1>
+</div>
+
+<section class="page opening">
+
+  <div class="glass">
+
+    <h1>Tunggu bentar yaa sayang… ☺️🤍</h1>
+
+    <p>
+      Ada sesuatu buat mas 🥺
+    </p>
+
+    <button onclick="nextPage()">
+      Klik di sini
+    </button>
+
+  </div>
+
+</section>
+
+<section class="page hidden">
+
+  <div class="glass">
+
+    <h2>Happy Birthday, mas sayangkuuu🥺🤍</h2>
+
+    <p>
+      Hari ini, dunia lagi merayakan lahirnya seseorang yang paling aku syukuri hadir di hidupku.
+      Seseorang yang selalu berhasil bikin aku nyaman, tenang, dan merasa dicintai dengan tulus.
+      <br><br>
+      Aku harap di umur mas yang sekarang,
+      semua hal baik selalu datang ke hidup mas🤍
+    </p>
+
+    <button onclick="nextPage()">
+      lanjut 🤍
+    </button>
+
+  </div>
+
+</section>
+
+<section class="page hidden">
+
+  <div class="glass">
+
+    <h2>Terimakasih telah lahir 📸</h2>
+
+<a href="https://ibb.co.com/ybRTQYv"><img src="./Whats-App-Image-2026-05-15-at-06-38-01.jpg" alt="Whats-App-Image-2026-05-15-at-06-38-01" border="0"></a>
+
+    <p>
+      “Kalau dunia bertanya siapa orang paling beruntung
+      yang bertemu lelaki seperti mas…
+      Maka jawabannya adalah aku☺️🤍”
+    </p>
+
+    <button onclick="nextPage()">
+      lanjut 🤍
+    </button>
+
+  </div>
+
+</section>
+
+<section class="page hidden">
+
+  <div class="glass">
+
+    <h2>Alasan Aku Sayang Mas 💌</h2>
+
+    <ul>
+
+      <li>Mas selalu berusaha ngeluangin waktu buat aku</li>
+
+      <li>Mas sabar menghadapi aku</li>
+
+      <li>Mas selalu nasehatin aku dengan baik</li>
+
+      <li>Mas bikin aku merasa aman</li>
+
+      <li>Mas tetap tinggal sampai hari ini</li>
+
+    </ul>
+
+    <p>
+      Dan masih banyak alasan lainnya yang ga akan cukup kalau ditulis dalam satu halaman☺️🤍
+    </p>
+
+    <button onclick="nextPage()">
+      lanjut 🤍
+    </button>
+
+  </div>
+
+</section>
+
+<section class="page hidden">
+
+  <div class="glass">
+
+    <h2>Pesan Khusus 🌷</h2>
+
+    <p>
+      Mas tau ga?
+      Sepanjang hidup aku,
+      ga banyak orang yang bisa bikin aku merasa setenang ini.
+      <br><br>
+      Terima kasih ya mas,
+      udah jadi rumah paling nyaman buat aku
+      walaupun kita dipisahkan jarak🥺🤍
+    </p>
+
+    <button onclick="nextPage()">
+      lanjut 🤍
+    </button>
+
+  </div>
+
+</section>
+
+<section class="page hidden">
+
+  <div class="glass">
+
+    <h2>LDR Page ✨</h2>
+
+    <p>
+      “Walaupun kita jauh…
+      Aku tetap merasa punya rumah,
+      karena rumahku adalah mas☺️🤍”
+    </p>
+
+<a href="https://ibb.co.com/1fD5XWZX"><img src="./Whats-App-Image-2026-05-16-at-12-52-55.jpg" alt="Whats-App-Image-2026-05-16-at-12-52-55" border="0"></a>
+
+    <button onclick="nextPage()">
+      lanjut 🤍
+    </button>
+
+  </div>
+
+</section>
+
+<section class="page hidden">
+
+  <div class="glass">
+
+    <h2>Countdown Ketemu ⏳</h2>
+
+    <p>
+      “Aku ga sabar nunggu hari dimana aku bisa lihat mas langsung tanpa perantara layar lagi🥺🤍”
+    </p>
+
+    <div class="countdown">
+
+      <div class="box">
+        <h3 id="days">470</h3>
+        <span>Hari</span>
+      </div>
+
+      <div class="box">
+        <h3 id="hours">5</h3>
+        <span>Jam</span>
+      </div>
+
+      <div class="box">
+        <h3 id="minutes">3</h3>
+        <span>Menit</span>
+      </div>
+
+      <div class="box">
+        <h3 id="seconds">13</h3>
+        <span>Detik</span>
+      </div>
+      
+      <p class="meet-date">
+16 Mei 2026, 12.41 WIB ➜ September 2027 🤍
+</p>
+
+    </div>
+
+    <button onclick="nextPage()">
+      lanjut 🤍
+    </button>
+
+  </div>
+
+</section>
+
+<section class="page hidden">
+
+  <div class="glass">
+
+    <h2>Selamat ulang tahun yaa cintakuuu🎂🤍</h2>
+
+    <p>
+      Semoga semua mimpi mas tercapai satu per satu.
+      Semoga langkah mas selalu dipenuhi kebahagiaan.
+      <br><br>
+      Dan semoga…
+      aku masih boleh nemenin banyak ulang tahun mas berikutnya☺️🤍
+      <br><br>
+      I love you, always.
+    </p>
+
+ <div class="restart-wrapper">
+
+      <button class="restart-btn" onclick="nextPage()">
+        ↻ Baca lagi dari awal 🤍
+      </button>
+  
+    <script id="rendered-js">
+const pages = document.querySelectorAll(".page");
+
+let currentPage = 0;
+
+function nextPage() {
+
+  pages[currentPage].classList.add("hidden");
+
+  currentPage++;
+
+  if (currentPage >= pages.length) {
+
+    currentPage = 0;
+
+  }
+
+  pages[currentPage].classList.remove("hidden");
+
+}
+const startDate = new Date("2026-05-16T12:41:00");
+const targetDate = new Date("2027-09-01T00:00:00");
+
+function updateCountdown() {
+
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  if (distance < 0) {
+
+    document.getElementById("days").innerHTML = "0";
+    document.getElementById("hours").innerHTML = "0";
+    document.getElementById("minutes").innerHTML = "0";
+    document.getElementById("seconds").innerHTML = "0";
+
+    return;
+
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(distance % (1000 * 60 * 60 * 24) / (1000 * 60 * 60));
+  const minutes = Math.floor(distance % (1000 * 60 * 60) / (1000 * 60));
+  const seconds = Math.floor(distance % (1000 * 60) / 1000);
+
+  document.getElementById("days").innerHTML = days;
+  document.getElementById("hours").innerHTML = hours;
+  document.getElementById("minutes").innerHTML = minutes;
+  document.getElementById("seconds").innerHTML = seconds;
+
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function createRain() {
+
+  const rain = document.createElement("div");
+
+  rain.classList.add("rain");
+
+  const emoji = ["💖", "🤍", "💌", "✨", "🌷"];
+
+  rain.innerHTML =
+  emoji[Math.floor(Math.random() * emoji.length)];
+
+  rain.style.left =
+  Math.random() * window.innerWidth + "px";
+
+  rain.style.fontSize =
+  Math.random() * 20 + 15 + "px";
+
+  rain.style.animationDuration =
+  Math.random() * 3 + 4 + "s";
+
+  document.body.appendChild(rain);
+
+  setTimeout(() => {
+    rain.remove();
+  }, 7000);
+
+}
+
+setInterval(createRain, 300);
+
+setTimeout(() => {
+
+  document.getElementById("loading-screen").style.display = "none";
+
+}, 3000);
+
+document.body.addEventListener("click", function () {
+
+  const music = document.getElementById("bg-music");
+
+  music.play();
+
+}, { once: true });
+//# sourceURL=pen.js
+  </script>
+
+  
+
+
+
+</div></div></section><div class="rain" style="left: 673.054px; font-size: 22.7941px; animation-duration: 4.47628s;">💖</div><div class="rain" style="left: 197.459px; font-size: 18.4135px; animation-duration: 6.23128s;">🌷</div><div class="rain" style="left: 61.0018px; font-size: 22.0392px; animation-duration: 5.80755s;">✨</div><div class="rain" style="left: 540.465px; font-size: 30.9021px; animation-duration: 5.26387s;">💌</div><div class="rain" style="left: 615.191px; font-size: 31.4318px; animation-duration: 4.41932s;">🤍</div></body></html>
